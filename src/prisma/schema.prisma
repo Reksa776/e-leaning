@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+  relationMode = "foreignKeys"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  name      String?
+  role      Role
+  status    Status   @default(pending)
+  createdAt DateTime @default(now())
+}
+
+/* ================= GURU ================= */
+model Guru {
+  id            Int      @id @default(autoincrement())
+  nip           String   @unique
+  nama_lengkap  String
+  jenis_kelamin String
+  jabatan       String
+  wali_kelas    String
+
+  mapelId       Int
+  mapel         Mapel    @relation(fields: [mapelId], references: [id], onDelete: Cascade)
+
+  kelas_yang_diajarkan Json
+  alamat        String
+  createdAt     DateTime @default(now())
+}
+
+/* ================= SISWA ================= */
+model Siswa {
+  id            Int      @id @default(autoincrement())
+  nisn          String   @unique
+  nama_lengkap  String
+  jenis_kelamin String
+
+  kelasId       Int
+  kelas         Kelas    @relation(fields: [kelasId], references: [id], onDelete: Cascade)
+
+  alamat        String
+  createdAt     DateTime @default(now())
+}
+
+/* ================= KELAS ================= */
+model Kelas {
+  id         Int      @id @default(autoincrement())
+  kode_kelas String   @unique
+
+  jurusanId  Int
+  jurusan    Jurusan  @relation(fields: [jurusanId], references: [id], onDelete: Cascade)
+
+  createdAt  DateTime @default(now())
+
+  siswa      Siswa[]
+}
+
+/* ================= MAPEL ================= */
+model Mapel {
+  id        Int      @id @default(autoincrement())
+  mapel     String   @unique
+  createdAt DateTime @default(now())
+
+  guru      Guru[]
+}
+
+/* ================= JURUSAN ================= */
+model Jurusan {
+  id        Int      @id @default(autoincrement())
+  jurusan   String   @unique
+  createdAt DateTime @default(now())
+
+  kelas     Kelas[]
+}
+
+/* ================= MATERI ================= */
+model Materi {
+  id          Int      @id @default(autoincrement())
+  title       String   @unique
+  description String?
+  image       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  modules     Module[]
+}
+
+/* ================= MODULE ================= */
+model Module {
+  id        Int      @id @default(autoincrement())
+
+  materiId Int
+  materi   Materi   @relation(fields: [materiId], references: [id], onDelete: Cascade)
+
+  title     String   @unique
+  content   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/* ================= APP SETTING ================= */
+model AppSetting {
+  id          Int      @id @default(autoincrement())
+  title       String   @default("E-Learning App")
+  school_name String?
+  logo        String?
+  background  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/* ================= ENUM ================= */
+enum Role {
+  admin
+  guru
+  siswa
+}
+
+enum Status {
+  pending
+  active
+}

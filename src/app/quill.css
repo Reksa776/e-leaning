@@ -1,0 +1,166 @@
+/* ========== GLOBAL STYLING UNTUK QUILL EDITOR DAN PREVIEW ========== */
+
+.ql-font-serif {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.ql-font-sans {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+.ql-font-monospace {
+  font-family: 'Courier New', Courier, monospace !important;
+}
+
+/* Konten umum */
+.ql-editor,
+.quill-preview {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #111827;
+}
+
+html.dark .ql-editor,
+html.dark .quill-preview {
+  color: #f9fafb;
+}
+
+/* Heading */
+.ql-editor h1,
+.quill-preview h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0.8em 0;
+}
+
+.ql-editor h2,
+.quill-preview h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0.7em 0;
+}
+
+/* Paragraph */
+.ql-editor p,
+.quill-preview p {
+  margin: 0.5em 0;
+}
+
+/* Bold, italic, underline */
+.ql-editor strong,
+.quill-preview strong {
+  font-weight: 700;
+}
+.ql-editor em,
+.quill-preview em {
+  font-style: italic;
+}
+.ql-editor u,
+.quill-preview u {
+  text-decoration: underline;
+}
+
+/* List */
+.ql-editor ol,
+.ql-editor ul,
+.quill-preview ol,
+.quill-preview ul {
+  margin: 0.5em 0 0.5em 1.5em;
+}
+
+/* Alignment */
+.ql-align-center {
+  text-align: center;
+}
+.ql-align-right {
+  text-align: right;
+}
+.ql-align-left {
+  text-align: left;
+}
+
+/* Image dan Video */
+.ql-editor img,
+.quill-preview img,
+.ql-editor video,
+.quill-preview video {
+  max-width: 100%;
+  display: block;
+  margin: 10px auto;
+  border-radius: 8px;
+}
+
+/* Quote dan Blockquote */
+.ql-editor blockquote,
+.quill-preview blockquote {
+  border-left: 4px solid #cbd5e1;
+  padding-left: 12px;
+  color: #4b5563;
+  font-style: italic;
+  margin: 1em 0;
+}
+
+/* ✅ CODE BLOCK */
+.ql-editor .ql-code-block-container,
+.quill-preview .ql-code-block-container {
+  background-color: #000000; /* dark blue-gray */
+  border-radius: 8px;
+  padding: 10px;
+  margin: 12px 0;
+  overflow-x: auto;
+  font-family: "Fira Code", monospace;
+  color: #f8fafc;
+  font-size: 0.9rem;
+}
+
+.ql-editor .ql-code-block,
+.quill-preview .ql-code-block {
+  white-space: pre;
+  padding-left: 12px;
+  line-height: 1.6;
+}
+
+/* Mode terang */
+html:not(.dark) .ql-editor .ql-code-block-container,
+html:not(.dark) .quill-preview .ql-code-block-container {
+  background-color: #000000;
+  color: #b4b4b4;
+}
+
+/* Link */
+.ql-editor a,
+.quill-preview a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* Clean */
+.ql-editor .ql-clean,
+.quill-preview .ql-clean {
+  color: inherit;
+}
+
+.ql-color-red {
+  color: red;
+}
+
+.ql-color-blue {
+  color: blue;
+}
+
+.ql-color-green {
+  color: green;
+}
+
+/* Font sizes */
+.ql-size-small {
+  font-size: 0.75rem;
+}
+
+.ql-size-large {
+  font-size: 1.5rem;
+}
+
+.ql-size-huge {
+  font-size: 2rem;
+}
